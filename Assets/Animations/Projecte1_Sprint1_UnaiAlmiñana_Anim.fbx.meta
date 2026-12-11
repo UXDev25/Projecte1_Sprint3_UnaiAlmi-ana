@@ -1,0 +1,519 @@
+fileFormatVersion: 2
+guid: 283546ebac2352c4f9d4ffb70662fe31
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: General_Belts_MTR
+    second: {fileID: 2100000, guid: 18d6b06add5659f4bbb93433d6ae2ab1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR
+    second: {fileID: 2100000, guid: f0dc6eda824edfb499ae49fcbc0e6769, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001
+    second: {fileID: 2100000, guid: 62dada92217af0f4aa4180321da2d17e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR
+    second: {fileID: 2100000, guid: 19ebfcd6f550cfc4bacbf1244df8a1b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR
+    second: {fileID: 2100000, guid: 1c2b480bfa578924187475ef0ca0b2b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part3_Cap_MTR
+    second: {fileID: 2100000, guid: 2ec9ea0bf1a0ebc4bbb5a5b3bf095360, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part3_Jacket_MTR
+    second: {fileID: 2100000, guid: 77cbf920f7b86c944bc1a462ff6fbe50, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part3_Pants_MTR
+    second: {fileID: 2100000, guid: 2a283926c8d2e3f41a5b6ff915091a05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part3_Shirt_MTR
+    second: {fileID: 2100000, guid: 12f8826e4d09cfe4bb483c710ddcc1e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR
+    second: {fileID: 2100000, guid: f67f5d933360bbc469d4e8383662e09f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part4_Jacket_MTR
+    second: {fileID: 2100000, guid: 97586202fa28baf4da4b7bf5cbab2e21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part4_Pants_MTR
+    second: {fileID: 2100000, guid: cab0708059eb81c4eabcdb2ac5779ec8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part4_Shirt_MTR
+    second: {fileID: 2100000, guid: b11ea840d268cee4b8331612e8473c9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Part4_Strap_MTR
+    second: {fileID: 2100000, guid: 1d4aa46fced8e8448b72b7b466e5a8a9, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR_Alpha
+    second: {fileID: 2800000, guid: 2199a7e5d428d944c84f5d92a4dfb385, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR_BaseColor
+    second: {fileID: 2800000, guid: 022230d490ddc8b41b6ec4a8995c8f26, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR_Emission
+    second: {fileID: 2800000, guid: 1e98128915aa3d4459096370d14fcf28, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR_Metallic
+    second: {fileID: 2800000, guid: 0e6e9b9a418a29c45aac4796c6bd78eb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR_Normal
+    second: {fileID: 2800000, guid: ed47c7d70d1847442b392161339e0ab1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Eyes_MTR_Roughness
+    second: {fileID: 2800000, guid: aecaf5fd260e45d4d9d8eabf18034235, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001_Alpha
+    second: {fileID: 2800000, guid: fde94a903835b9143b7594f00490d44c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001_BaseColor
+    second: {fileID: 2800000, guid: 171e63d3e2474df4dbb40e011de17dab, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001_Emission
+    second: {fileID: 2800000, guid: 0154811b72bef3f4cbd9a503c0374f9d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001_Metallic
+    second: {fileID: 2800000, guid: 1a2f508a0971a3e40b33fc4596c613d3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001_Normal
+    second: {fileID: 2800000, guid: 0fa534977281c8e44beda02942733419, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Jotaro_MTR.001_Roughness
+    second: {fileID: 2800000, guid: dd48e61408d2d9948864511562442325, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR_Alpha
+    second: {fileID: 2800000, guid: d4bb69bdc6ac3cc449ed119a6fe07f1e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR_BaseColor
+    second: {fileID: 2800000, guid: c17901d7e10810f4299d0ce0fdd19dc4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR_Emission
+    second: {fileID: 2800000, guid: bc4b7fbb122c4934394f7713a6e00cb9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR_Metallic
+    second: {fileID: 2800000, guid: bccf19f5c8ee9e148b759b1c3b3a904e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR_Normal
+    second: {fileID: 2800000, guid: 896238e8aa1619845a63fbcc70e30ede, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: General_Pin_MTR_Roughness
+    second: {fileID: 2800000, guid: 988bf492315c3d14a9c4842af38510a5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_General_Belts_MTR_BaseMap"
+    second: {fileID: 2800000, guid: d236611f91021274ab0d4bec1685c30c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_General_Belts_MTR_Emissive"
+    second: {fileID: 2800000, guid: 42ff172a9ec668c479c7d2af8bff9bf8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_General_Belts_MTR_Normal"
+    second: {fileID: 2800000, guid: e5e1c82d8fd24be4ebd3408f94e5444f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part3_Jacket_MTR_BaseMap"
+    second: {fileID: 2800000, guid: 53354f602b4a20247943fb5da7b2b719, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part3_Jacket_MTR_Emissive"
+    second: {fileID: 2800000, guid: 6cfe251634abedc4bb4656be78e16211, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part3_Jacket_MTR_Normal"
+    second: {fileID: 2800000, guid: a4eece7621c409042a628f9875ccb471, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part3_Shirt_MTR_BaseMap"
+    second: {fileID: 2800000, guid: daec448cc85d6b140bc27931fac78a28, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part3_Shirt_MTR_Emissive"
+    second: {fileID: 2800000, guid: bb2a6dea557462d46b3895827c561e49, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part3_Shirt_MTR_Normal"
+    second: {fileID: 2800000, guid: 44de2aa213f6adb418d753e6b877b0ce, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Jacket_MTR_BaseMap"
+    second: {fileID: 2800000, guid: 5666300e7f433c846b02fc220492e6a8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Jacket_MTR_Emissive"
+    second: {fileID: 2800000, guid: d8752cdfc0e0c254599863ebb66dd887, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Jacket_MTR_Normal"
+    second: {fileID: 2800000, guid: 8686f0c71b8d49d4cb6c6227018600f2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Pants_MTR_BaseMap"
+    second: {fileID: 2800000, guid: 722c7c904593e4949b9ec75fa8f4ce10, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Pants_MTR_Emissive"
+    second: {fileID: 2800000, guid: e37bed6806144e14a8dc28754ac8ab5f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Pants_MTR_Normal"
+    second: {fileID: 2800000, guid: c43241f79b724a4439eeb88afc38a98a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Shirt_MTR_BaseMap"
+    second: {fileID: 2800000, guid: 03b91f116a94e514aa00def0290868eb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Shirt_MTR_Emissive"
+    second: {fileID: 2800000, guid: 3246d57d63121204bb7d020873a81a26, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Shirt_MTR_Normal"
+    second: {fileID: 2800000, guid: b59dc41633b7b4b4e9c2412db3831086, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Strap_MTR_BaseMap"
+    second: {fileID: 2800000, guid: 9550f4800ed4fe445bb2aa6e10f8efd7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Strap_MTR_Emissive"
+    second: {fileID: 2800000, guid: 88e82dea9ae30d64caf6496deb87f7fc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "Jotaro_UnTexturized2 - c\xF2pia_Part4_Strap_MTR_Normal"
+    second: {fileID: 2800000, guid: c5a1959a66c9d214d8b97f2edc972f7b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR_Alpha
+    second: {fileID: 2800000, guid: 5fa4f92e3c7c528428541f1506f8e942, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR_BaseColor
+    second: {fileID: 2800000, guid: 2da2968660dd63146a144f9f641be97b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR_Emission
+    second: {fileID: 2800000, guid: 4a9037905ddd91d4b884600d4ff88b55, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR_Metallic
+    second: {fileID: 2800000, guid: f0833be648bf9ff4fbd494d6e03bcd76, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR_Normal
+    second: {fileID: 2800000, guid: 2e21ae7645218044eaf4301c4d4f6c99, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_CapMetal_MTR_Roughness
+    second: {fileID: 2800000, guid: 3c845fc6183947842a7f65e64ade3f27, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_Cap_MTR_Alpha
+    second: {fileID: 2800000, guid: 4b241c69feb102946bd89520bac4612b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_Cap_MTR_BaseColor
+    second: {fileID: 2800000, guid: 579378bc84626a84d85701a212c1354a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_Cap_MTR_Emission
+    second: {fileID: 2800000, guid: 49aa9be630c2fff4e9c2c5861a8c92f8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_Cap_MTR_Metallic
+    second: {fileID: 2800000, guid: 1b966f3ea8b0bf641bd80d807caf86fc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part3_Cap_MTR_Normal
+    second: {fileID: 2800000, guid: cbe850f91c23d104e9415e0a7f29edda, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR_Alpha
+    second: {fileID: 2800000, guid: 5842e181ad6b70147bec256a5a50b69b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR_BaseColor
+    second: {fileID: 2800000, guid: f0fd148489111d344b599872fd21369d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR_Emission
+    second: {fileID: 2800000, guid: 33fe7b5c86623c448a0fc6f452c994b5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR_Metallic
+    second: {fileID: 2800000, guid: 214a30ed8eae35141bb9255492c23bcb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR_Normal
+    second: {fileID: 2800000, guid: 307674ba15d127d47b97caf508b52f46, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Part4_Cap_MTR_Roughness
+    second: {fileID: 2800000, guid: e0af4b6977399994cbdd613a350e2718, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Armature|Idle_Anim
+      takeName: Armature|Idle_Anim
+      internalID: -8303954204288604969
+      firstFrame: 0
+      lastFrame: 120
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Armature|Selected1_Anim
+      takeName: Armature|Selected1_Anim
+      internalID: 7147317916087156291
+      firstFrame: 0
+      lastFrame: 120
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: Cintura.001
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
