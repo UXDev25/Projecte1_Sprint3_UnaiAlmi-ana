@@ -1,0 +1,45 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(Button))]
+public class SkinButton : MonoBehaviour
+{
+
+    private readonly int closeTriggerHash = Animator.StringToHash("Close");
+
+    public Character SelectedCharacter { get; set; }
+    public string SkinPrefabName { get; set; }
+    public Sprite ButtonImage { get; set; }
+    private Button button;
+    private Animator animator;
+
+    private void Awake()
+    {
+        button = GetComponent<Button>();
+        
+    }
+
+    private void Start()
+    {
+        animator = GetComponent<Animator>();
+        button.image.sprite = ButtonImage;
+    }
+
+    private void OnEnable()
+    {
+        button.onClick.AddListener(OnButtonClick);
+        GameEvents.OnCloseSkinList += () => animator.SetTrigger(closeTriggerHash);
+    }
+
+    private void OnDisable()
+    {
+        button.onClick.RemoveListener(OnButtonClick);
+        GameEvents.OnCloseSkinList -= () => animator.SetTrigger(closeTriggerHash);
+    }
+
+    private void OnButtonClick()
+    {
+        print(SkinPrefabName);
+        SelectedCharacter.SelectSkin(SkinPrefabName);
+    }
+}
