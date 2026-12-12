@@ -12,6 +12,8 @@ public class TransitionManager : MonoBehaviour
     public const string START_MENU_SCENE = "StartMenu";
     public const string GAME_SCENE = "SelectScreen";
 
+    public const string BATTLE_SCENE = "BattleScene";
+
     // -- Components
     [SerializeField] private Slider progressSlider;
     [SerializeField] private GameObject transitionItem;
@@ -40,12 +42,13 @@ public class TransitionManager : MonoBehaviour
     }
 
     // -- Scene Loading
-    public void LoadScene(string sceneName)
+    public void LoadScene(string sceneName, AudioClip musicPlayed)
     {
-        StartCoroutine(LoadRoutine(sceneName));
+        Time.timeScale = 1f;
+        StartCoroutine(LoadRoutine(sceneName, musicPlayed));
     }
 
-    private IEnumerator LoadRoutine(string sceneName)
+    private IEnumerator LoadRoutine(string sceneName, AudioClip musicPlayed)
     {
         transitionItem.SetActive(true);
         transitionAnimator.SetBool("HasLoaded", false);
@@ -65,6 +68,12 @@ public class TransitionManager : MonoBehaviour
         UpgradeProgressValue(1);
         progressSlider.gameObject.SetActive(false);
         transitionAnimator.SetBool("HasLoaded", true);
+
+
+        // FIRST AUDIO PLAYED ON SCENE (its here to make sure its played after loading screen)
+        AudioManager.Instance.StopMusic();
+        AudioManager.Instance.PlayMusic(musicPlayed);
+
         yield return new WaitForSeconds(animationWaitTime);
         transitionAnimator.SetBool("HasLoaded", false);
         transitionItem.SetActive(false);
@@ -78,8 +87,13 @@ public class TransitionManager : MonoBehaviour
 
     public void LoadGameScene()
     {
-        Time.timeScale = 1f;
-        TransitionManager.Instance.LoadScene(TransitionManager.GAME_SCENE);
+        LoadScene(GAME_SCENE, GameManager.Instance.selectMusic);
+
+    }
+
+    public void LoadBattleScene()
+    {
+        LoadScene(BATTLE_SCENE, GameManager.Instance.finalMusic);
     }
 
     public void RestartScene()
@@ -90,8 +104,7 @@ public class TransitionManager : MonoBehaviour
 
     public void LoadMenuScene()
     {
-        Time.timeScale = 1f;
-        TransitionManager.Instance.LoadScene(TransitionManager.START_MENU_SCENE);
+        LoadScene(START_MENU_SCENE, GameManager.Instance.menuMusic);
     }
 
     public void ExitGame() => Application.Quit();

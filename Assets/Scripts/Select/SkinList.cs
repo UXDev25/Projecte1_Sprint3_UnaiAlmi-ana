@@ -8,9 +8,12 @@ public class SkinList : MonoBehaviour
     private Character selectedCharacter;
     [SerializeField] private GameObject skinListPanel;
     private Animator skinListAnimator;
+    private bool isClosing;
+    private bool isOpen;
 
     private void Start()
     {
+        isClosing = false;
         skinListPanel.SetActive(false);
         skinListAnimator = skinListPanel.GetComponent<Animator>();
     }
@@ -33,9 +36,19 @@ public class SkinList : MonoBehaviour
 
     void OpenSkinList(SkinData[] skinList)
     {
-        skinListPanel.SetActive(true);
+        if (isClosing) return;
+
         selectedCharacter = skinList[0].Character;
 
+        if (isOpen)
+        {
+            CloseSkinList();
+            return;
+        }
+        UIAudioPlayer.UIEvent("ui_open");
+        skinListPanel.SetActive(true);
+        skinListAnimator.ResetTrigger(closeTriggerHash);
+        isOpen = true;
         foreach (SkinData skin in skinList)
         {
             SkinButton button = Instantiate(skin.skinButtonPrefab, skinListPanel.transform).GetComponent<SkinButton>();
@@ -45,7 +58,13 @@ public class SkinList : MonoBehaviour
         }
     }
 
-    void CloseSkinList() => skinListAnimator.SetTrigger(closeTriggerHash);
+    void CloseSkinList() 
+    {
+        if (!isOpen || isClosing) return;
+        isClosing = true;
+        skinListAnimator.SetTrigger(closeTriggerHash);
+        UIAudioPlayer.UIEvent("ui_return");
+    } 
 
     public void AnimCloseSkinList() 
     {
@@ -57,5 +76,7 @@ public class SkinList : MonoBehaviour
             }
         }
         skinListPanel.SetActive(false);
+        isClosing = false;
+        isOpen = false;
     } 
 }

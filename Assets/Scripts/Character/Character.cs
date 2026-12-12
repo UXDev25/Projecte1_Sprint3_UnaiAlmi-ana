@@ -8,7 +8,9 @@ public class Character : MonoBehaviour
     [SerializeField] private SkinData[] skinlist;
     [SerializeField] private GameObject skinButtonPrefab;
 
-    private bool isSkinPanelOpen = false;
+    [Header("Character Sounds")]
+    [SerializeField] private AudioClip startVoiceline;
+
 
     private GameObject currentSkin;
 
@@ -22,21 +24,25 @@ public class Character : MonoBehaviour
         print(skinlist[0].skinPrefab.name);
         currentSkin = transform.GetChild(0).Find(skinlist[0].skinPrefab.name).gameObject;
         currentSkin.SetActive(true);
-        isSkinPanelOpen = false;
     }
+
+    private void OnEnable()
+    {
+        GameEvents.OnAllThingsSelected += OnAllThingsSelected;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.OnAllThingsSelected -= OnAllThingsSelected;
+    }
+
 
     public void SelectCharacter()
     {
-        isSkinPanelOpen = !isSkinPanelOpen;
-        if (isSkinPanelOpen)
-        {
-            GameEvents.OpenSkinList(skinlist);
-        }
-        else 
-        {
-            GameEvents.CloseSkinList();
-        } 
+        GameEvents.OpenSkinList(skinlist);
     }
+
+    private void OnAllThingsSelected() => AudioManager.Instance.PlaySound(startVoiceline);
 
     public void SelectSkin(string skinPrefabName)
     {
@@ -45,10 +51,5 @@ public class Character : MonoBehaviour
         currentSkin.SetActive(false);
         currentSkin = foundSkin;
         currentSkin.SetActive(true);
-    }
-
-    public void GenerateSkinList() 
-    {
-        GameEvents.OpenSkinList(skinlist);
     }
 }

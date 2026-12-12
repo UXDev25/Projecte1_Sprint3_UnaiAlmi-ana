@@ -16,7 +16,6 @@ public class SkinButton : MonoBehaviour
     private void Awake()
     {
         button = GetComponent<Button>();
-        
     }
 
     private void Start()
@@ -28,18 +27,21 @@ public class SkinButton : MonoBehaviour
     private void OnEnable()
     {
         button.onClick.AddListener(OnButtonClick);
-        GameEvents.OnCloseSkinList += () => animator.SetTrigger(closeTriggerHash);
+        GameEvents.OnCloseSkinList += ClosePanelAnimation;
     }
 
     private void OnDisable()
     {
         button.onClick.RemoveListener(OnButtonClick);
-        GameEvents.OnCloseSkinList -= () => animator.SetTrigger(closeTriggerHash);
+        GameEvents.OnCloseSkinList -= ClosePanelAnimation;
     }
+
+    public void ClosePanelAnimation() => animator.SetTrigger(closeTriggerHash);
 
     private void OnButtonClick()
     {
         print(SkinPrefabName);
+        UIAudioPlayer.UIEvent("btn_enter");
         SelectedCharacter.SelectSkin(SkinPrefabName);
     }
 }
