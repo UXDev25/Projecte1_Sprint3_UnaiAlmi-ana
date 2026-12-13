@@ -784,6 +784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   initialSize: 5
+  maxSize: 10
   musicSource: {fileID: 1232281709}
 --- !u!4 &1232281708
 Transform:
@@ -897,6 +898,50 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1473107621
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1473107623}
+  - component: {fileID: 1473107622}
+  m_Layer: 0
+  m_Name: MainMenuManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1473107622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473107621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be3fbe6cb3f13dd4c8977d709e7637e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
+--- !u!4 &1473107623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473107621}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 828.6278, y: 433.81094, z: -73.89475}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1518867290
 GameObject:
   m_ObjectHideFlags: 0
@@ -980,9 +1025,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 305088733}
-        m_TargetAssemblyTypeName: TransitionManager, Assembly-CSharp
-        m_MethodName: LoadGameScene
+      - m_Target: {fileID: 1473107622}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: StartGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1166,7 +1211,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 2bf971c7dcc72bf49981adf83631435c, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 1
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -1594,9 +1639,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acd50f375442e474c8857f19ff3eda43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  secondsToBattle: 2
+  secondsInBattle: 6
   menuMusic: {fileID: 8300000, guid: 728b41ee6d66ac14f9c9d0a94ef5314a, type: 3}
   selectMusic: {fileID: 8300000, guid: d56f73a18b6f4a649ad6a4d2bb4b8bdd, type: 3}
   finalMusic: {fileID: 8300000, guid: 8740db3f83887a348a5e3c8fb7b11727, type: 3}
+  errorSfx: {fileID: 8300000, guid: 213b693c60e40494e8e67ad2f573033e, type: 3}
 --- !u!4 &2117334748
 Transform:
   m_ObjectHideFlags: 0
@@ -1699,3 +1747,4 @@ SceneRoots:
   - {fileID: 1232281708}
   - {fileID: 2117334748}
   - {fileID: 126453947}
+  - {fileID: 1473107623}

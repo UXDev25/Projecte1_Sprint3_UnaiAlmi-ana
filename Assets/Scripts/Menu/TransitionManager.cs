@@ -21,6 +21,7 @@ public class TransitionManager : MonoBehaviour
     // -- Load time
     [SerializeField] private float animationWaitTime = 0.5f;
     [SerializeField] private float initialProgressTime = 1f;
+    private bool failedLoad = false;
 
     private Animator transitionAnimator;
 
@@ -38,8 +39,19 @@ public class TransitionManager : MonoBehaviour
 
     void Init()
     {
+        failedLoad = false;
         transitionAnimator = transitionItem.GetComponent<Animator>();
     }
+
+    private void OnEnable()
+    {
+        GameEvents.OnLoadBattleFailed += OnLoadBattleFailed;
+    }
+    private void OnDisable()
+    {
+        GameEvents.OnLoadBattleFailed -= OnLoadBattleFailed;
+    }
+
 
     // -- Scene Loading
     public void LoadScene(string sceneName, AudioClip musicPlayed)
@@ -73,28 +85,26 @@ public class TransitionManager : MonoBehaviour
         // FIRST AUDIO PLAYED ON SCENE (its here to make sure its played after loading screen)
         AudioManager.Instance.StopMusic();
         AudioManager.Instance.PlayMusic(musicPlayed);
-
+        if (failedLoad) 
+        {
+            AudioManager.Instance.PlaySound(GameManager.Instance.errorSfx);
+            failedLoad = false;
+        } 
         yield return new WaitForSeconds(animationWaitTime);
         transitionAnimator.SetBool("HasLoaded", false);
         transitionItem.SetActive(false);
     }
 
-    void UpgradeProgressValue(float progressValue)
-    {
-        progressSlider.value = progressValue;
-    }
+    
+    void UpgradeProgressValue(float progressValue) => progressSlider.value = progressValue;
 
 
-    public void LoadGameScene()
-    {
-        LoadScene(GAME_SCENE, GameManager.Instance.selectMusic);
+    private void OnLoadBattleFailed() => failedLoad = true;
+    public void LoadGameScene() => LoadScene(GAME_SCENE, GameManager.Instance.selectMusic);
+    public void LoadBattleScene() => LoadScene(BATTLE_SCENE, GameManager.Instance.finalMusic);
+    public void LoadMenuScene() => LoadScene(START_MENU_SCENE, GameManager.Instance.menuMusic);
+    public void ExitGame() => Application.Quit();
 
-    }
-
-    public void LoadBattleScene()
-    {
-        LoadScene(BATTLE_SCENE, GameManager.Instance.finalMusic);
-    }
 
     public void RestartScene()
     {
@@ -102,10 +112,5 @@ public class TransitionManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    public void LoadMenuScene()
-    {
-        LoadScene(START_MENU_SCENE, GameManager.Instance.menuMusic);
-    }
-
-    public void ExitGame() => Application.Quit();
+    
 }

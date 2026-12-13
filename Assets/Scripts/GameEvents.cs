@@ -4,10 +4,9 @@ using UnityEngine;
 public static class GameEvents
 {
     public static event Action OnAllThingsSelected;
-
+    public static event Action OnLoadBattleFailed;
     public static event Action<SkinData[]> OnOpenSkinList;
     public static event Action OnCloseSkinList;
-
     public static event Action OnFullySkinListClosed;
 
     public static void AllThingsSelected()
@@ -29,5 +28,9 @@ public static class GameEvents
     public static void FullySkinListClosed()
     {
         OnFullySkinListClosed?.Invoke();
+    }
+    public static void LoadBattleFailed()
+    {
+        OnLoadBattleFailed?.Invoke();
     }
 }

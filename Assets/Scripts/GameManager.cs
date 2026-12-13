@@ -7,12 +7,16 @@ public class GameManager : MonoBehaviour
 
     [Header("Parameters")]
     [SerializeField] private float secondsToBattle = 2;
+    [SerializeField] private float secondsInBattle = 6;
 
     [Header("Music clips")]
     //MUSIC
     public AudioClip menuMusic;
     public AudioClip selectMusic;
     public AudioClip finalMusic;
+
+    [Header("Sfx Clips")]
+    public AudioClip errorSfx;
 
     private void Awake()
     {
@@ -42,5 +46,9 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(secondsToBattle);
         TransitionManager.Instance.LoadBattleScene();
+        yield return new WaitForSeconds(secondsInBattle);
+        GameEvents.LoadBattleFailed();
+        TransitionManager.Instance.LoadMenuScene();
+        
     }
 }

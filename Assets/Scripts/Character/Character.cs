@@ -29,20 +29,24 @@ public class Character : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.OnAllThingsSelected += OnAllThingsSelected;
+        GameEvents.OnLoadBattleFailed += OnLoadBattleFailed;
     }
 
     void OnDisable()
     {
         GameEvents.OnAllThingsSelected -= OnAllThingsSelected;
+        GameEvents.OnLoadBattleFailed -= OnLoadBattleFailed;
     }
 
 
-    public void SelectCharacter()
+    public void SelectCharacter() =>GameEvents.OpenSkinList(skinlist);
+
+    private void OnLoadBattleFailed() => Destroy(gameObject);
+    private void OnAllThingsSelected() 
     {
-        GameEvents.OpenSkinList(skinlist);
-    }
-
-    private void OnAllThingsSelected() => AudioManager.Instance.PlaySound(startVoiceline);
+        AudioManager.Instance.PlaySound(startVoiceline);
+        DontDestroyOnLoad(this);
+    } 
 
     public void SelectSkin(string skinPrefabName)
     {
