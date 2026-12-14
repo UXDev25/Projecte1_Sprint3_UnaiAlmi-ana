@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Parameters")]
     [SerializeField] private float secondsToBattle = 2;
-    [SerializeField] private float secondsInBattle = 6;
+    [SerializeField] private float secondsInBattle = 8;
 
     [Header("Music clips")]
     //MUSIC
@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(secondsToBattle);
         TransitionManager.Instance.LoadBattleScene();
         yield return new WaitForSeconds(secondsInBattle);
+        print("hola");
         GameEvents.LoadBattleFailed();
         TransitionManager.Instance.LoadMenuScene();
         
