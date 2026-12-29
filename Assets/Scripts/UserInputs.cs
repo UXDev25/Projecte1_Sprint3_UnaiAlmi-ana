@@ -48,8 +48,8 @@ public class UserInputs : MonoBehaviour
 
     private void OnConfirmActionPerformed(InputAction.CallbackContext context)
     {
-        GameEvents.AllThingsSelected();
-        UIAudioPlayer.UIEvent("btn_enter");
+        GameEvents.AllThingsSelected(); 
+        UIAudioPlayer.UIEvent("btn_press");
     }
 
     private void OnHoldRotate(InputAction.CallbackContext context)

@@ -85,6 +85,7 @@ public class TransitionManager : MonoBehaviour
         // FIRST AUDIO PLAYED ON SCENE (its here to make sure its played after loading screen)
         AudioManager.Instance.StopMusic();
         AudioManager.Instance.PlayMusic(musicPlayed);
+
         if (failedLoad) 
         {
             AudioManager.Instance.PlaySound(GameManager.Instance.errorSfx);

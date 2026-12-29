@@ -44,7 +44,7 @@ public class Character : MonoBehaviour
     private void OnLoadBattleFailed() => Destroy(gameObject);
     private void OnAllThingsSelected() 
     {
-        AudioManager.Instance.PlaySound(startVoiceline);
+        AudioManager.Instance.PlaySound(startVoiceline, priority: true, priorityIndex: 0);
         DontDestroyOnLoad(this);
     } 
 

@@ -6,6 +6,7 @@ using UnityEngine;
 public class UIAudioPlayer : MonoBehaviour
 {
     public static UIAudioPlayer Instance;
+    private bool isPriorityAudioPlaying = false;
 
     // AUDIO CLIPS
     [Serializable]
@@ -31,6 +32,10 @@ public class UIAudioPlayer : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
     }
+    private void Start()
+    {
+        isPriorityAudioPlaying = false;
+    }
 
     public static void UIEvent(string clipName) => OnUIEvent?.Invoke(clipName);
 
@@ -39,14 +44,18 @@ public class UIAudioPlayer : MonoBehaviour
         if (Instance != this) return;
 
         OnUIEvent += PlayClip;
+        GameEvents.OnAllThingsSelected += SetPriorityAudio;
     }
 
     private void OnDisable()
     {
         OnUIEvent -= PlayClip;
+        GameEvents.OnAllThingsSelected -= SetPriorityAudio;
     }
 
-    private void PlayClip(string clipName) => AudioManager.Instance.PlaySound(FindNamedClip(clipName));
+    private void PlayClip(string clipName) => AudioManager.Instance.PlaySound(FindNamedClip(clipName), priority: isPriorityAudioPlaying, priorityIndex: 1);
+
+    private void SetPriorityAudio() => isPriorityAudioPlaying = true;
 
     private AudioClip FindNamedClip(string clipName)
     {
