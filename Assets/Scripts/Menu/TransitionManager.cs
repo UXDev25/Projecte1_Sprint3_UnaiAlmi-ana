@@ -20,7 +20,9 @@ public class TransitionManager : MonoBehaviour
 
     // -- Load time
     [SerializeField] private float animationWaitTime = 0.5f;
+    [SerializeField] private float startWaitTime = 1f;
     [SerializeField] private float initialProgressTime = 1f;
+    [SerializeField] private float loadAmount = 0.2f;
     private bool failedLoad = false;
 
     private Animator transitionAnimator;
@@ -54,14 +56,16 @@ public class TransitionManager : MonoBehaviour
 
 
     // -- Scene Loading
-    public void LoadScene(string sceneName, AudioClip musicPlayed)
+    public void LoadScene(string sceneName, AudioClip musicPlayed, params AudioClip[] clips)
     {
+        
         Time.timeScale = 1f;
-        StartCoroutine(LoadRoutine(sceneName, musicPlayed));
+        StartCoroutine(LoadRoutine(sceneName, musicPlayed, clips));
     }
 
-    private IEnumerator LoadRoutine(string sceneName, AudioClip musicPlayed)
+    private IEnumerator LoadRoutine(string sceneName, AudioClip musicPlayed, params AudioClip[] clips)
     {
+        if (sceneName == GAME_SCENE) yield return new WaitForSeconds(startWaitTime);
         transitionItem.SetActive(true);
         transitionAnimator.SetBool("HasLoaded", false);
         yield return new WaitForSeconds(animationWaitTime);
@@ -74,7 +78,7 @@ public class TransitionManager : MonoBehaviour
 
         while (!sceneAsync.isDone)
         {
-            UpgradeProgressValue(sceneAsync.progress);
+            UpgradeProgressValue(Mathf.Clamp01(sceneAsync.progress / loadAmount));
             yield return null;
         }
         UpgradeProgressValue(1);
@@ -85,6 +89,10 @@ public class TransitionManager : MonoBehaviour
         // FIRST AUDIO PLAYED ON SCENE (its here to make sure its played after loading screen)
         AudioManager.Instance.StopMusic();
         AudioManager.Instance.PlayMusic(musicPlayed);
+        foreach (var clip in clips)
+        {
+            AudioManager.Instance.PlaySound(clip);
+        }
 
         if (failedLoad) 
         {
@@ -101,9 +109,9 @@ public class TransitionManager : MonoBehaviour
 
 
     private void OnLoadBattleFailed() => failedLoad = true;
-    public void LoadGameScene() => LoadScene(GAME_SCENE, GameManager.Instance.selectMusic);
+    public void LoadGameScene() => LoadScene(GAME_SCENE, GameManager.Instance.selectMusic, GameManager.Instance.selectCharacter);
     public void LoadBattleScene() => LoadScene(BATTLE_SCENE, GameManager.Instance.finalMusic);
-    public void LoadMenuScene() => LoadScene(START_MENU_SCENE, GameManager.Instance.menuMusic);
+    public void LoadMenuScene() => LoadScene(START_MENU_SCENE, GameManager.Instance.menuMusic, GameManager.Instance.menuSpark, GameManager.Instance.jotaroInitTalk);
     public void ExitGame() => Application.Quit();
 
 

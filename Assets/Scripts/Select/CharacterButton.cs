@@ -5,39 +5,37 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Button))]
 public class CharacterButton : MonoBehaviour, IPointerEnterHandler, ISelectHandler
 {
-    private Button button;
+    protected Button button;
     public bool canInteract;
-    [SerializeField] private bool isStartButton = false;
-    private string buttonPressSfx = "btn_press";
+    [SerializeField]protected string buttonPressSfx = "btn_press";
 
     private void Awake()
     {
         button = GetComponent<Button>();
-        buttonPressSfx = isStartButton ? "btn_startgame" : "btn_press";
     }
 
-    private void OnEnable()
+    protected void OnEnable()
     {
         button.onClick.AddListener(OnButtonClick);
     }
 
-    private void OnDisable()
+    protected void OnDisable()
     {
         button.onClick.RemoveListener(OnButtonClick);
     }
 
-    private void OnButtonClick()
+    protected virtual void OnButtonClick()
     {
         UIAudioPlayer.UIEvent(canInteract ? buttonPressSfx : "ui_return");
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    public virtual void OnPointerEnter(PointerEventData eventData)
     {
-        if (!isStartButton) UIAudioPlayer.UIEvent("btn_enter");
+        UIAudioPlayer.UIEvent("btn_enter");
     }
 
-    public void OnSelect(BaseEventData eventData)
+    public virtual void OnSelect(BaseEventData eventData)
     {
-        if (!isStartButton) UIAudioPlayer.UIEvent("btn_enter");
+        UIAudioPlayer.UIEvent("btn_enter");
     }
 }

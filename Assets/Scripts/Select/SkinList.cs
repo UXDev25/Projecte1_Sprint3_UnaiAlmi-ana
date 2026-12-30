@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using TMPro;
 using UnityEngine;
 
 public class SkinList : MonoBehaviour
@@ -7,6 +8,7 @@ public class SkinList : MonoBehaviour
 
     private Character selectedCharacter;
     [SerializeField] private GameObject skinListPanel;
+    [SerializeField] private TextMeshProUGUI skinNameText;
     private Animator skinListAnimator;
     private bool isClosing;
     private bool isOpen;
@@ -37,7 +39,6 @@ public class SkinList : MonoBehaviour
     void OpenSkinList(SkinData[] skinList)
     {
         if (isClosing) return;
-
         selectedCharacter = skinList[0].Character;
 
         if (isOpen)
@@ -55,6 +56,7 @@ public class SkinList : MonoBehaviour
             button.SelectedCharacter = selectedCharacter;
             button.SkinPrefabName = skin.skinPrefab.name;
             button.ButtonImage = skin.skinImage;
+            button.SkinNameText = skinNameText;
         }
     }
 

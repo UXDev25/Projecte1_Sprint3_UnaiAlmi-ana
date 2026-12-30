@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float secondsToBattle = 2;
     [SerializeField] private float secondsInBattle = 8;
     [SerializeField] private float secondsToStart = 1;
+    public float JotaroDespawnSeconds = 1;
 
     [Header("Music clips")]
     //MUSIC
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
     [Header("Sfx Clips")]
     public AudioClip errorSfx;
     public AudioClip jotaroInitTalk;
+    public AudioClip menuSpark;
+    public AudioClip selectCharacter;
 
     private void Awake()
     {
@@ -55,13 +58,13 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(secondsInBattle);
         GameEvents.LoadBattleFailed();
         TransitionManager.Instance.LoadMenuScene();
-        StartCoroutine(StartSoundRoutine());
     }
 
-    private IEnumerator StartSoundRoutine()
+    public IEnumerator StartSoundRoutine()
     {
         yield return new WaitForSeconds(secondsToStart);
         AudioManager.Instance.PlaySound(jotaroInitTalk);
+        AudioManager.Instance.PlaySound(menuSpark);
     }
 
 }

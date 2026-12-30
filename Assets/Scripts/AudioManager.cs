@@ -10,7 +10,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance;
 
     [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioSource[] sfxSources;
+    [SerializeField] private AudioSource sfxSource;
 
     private void Awake()
     {
@@ -23,31 +23,11 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void PlaySound(AudioClip clip, float volume = 0.1f, bool priority = false, int priorityIndex = 0)
+    public void PlaySound(AudioClip clip, float volume = 0.1f)
     {
-        if (clip == null) { Debug.LogWarning("El AudioClip es NULL"); return; }
-        if (sfxSources.Length == 0) { Debug.LogWarning("sfxSources está vacío"); return; }
-        if (priority)
-        {
-            PlayOnPriority(clip, volume, priorityIndex);
-            return;
-        }
-        int availableSourceIndex = 0;
-        while (availableSourceIndex < sfxSources.Length && sfxSources[availableSourceIndex].isPlaying)
-        {
-            availableSourceIndex++;
-        }
-        if (availableSourceIndex >= sfxSources.Length) { Debug.LogWarning("Todos los sfxSources están ocupados"); return; }
-        Debug.Log($"Reproduciendo {clip.name} en source {availableSourceIndex} a volumen {volume}");
-        sfxSources[availableSourceIndex].volume = volume;
-        sfxSources[availableSourceIndex].clip = clip;
-        sfxSources[availableSourceIndex].Play();
-    }
-    private void PlayOnPriority(AudioClip clip, float volume = 0.1f, int priorityIndex = 0) 
-    {
-        sfxSources[priorityIndex].volume = volume;
-        sfxSources[priorityIndex].clip = clip;
-        sfxSources[priorityIndex].Play();
+        sfxSource.volume = volume;
+        sfxSource.clip = clip;
+        sfxSource.PlayOneShot(clip);
     }
 
     public void PlayMusic(AudioClip clip)

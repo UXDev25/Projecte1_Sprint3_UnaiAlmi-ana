@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Jotaro_Skin_Part3
   m_EditorClassIdentifier: Assembly-CSharp::SkinData
   skinPrefab: {fileID: 3959691036587175456, guid: c3cd3d458c0550f438da47403ea901b3, type: 3}
+  skinName: Part 3
   skinImage: {fileID: 21300000, guid: 678e929812cda134f86f956cdbf06617, type: 3}

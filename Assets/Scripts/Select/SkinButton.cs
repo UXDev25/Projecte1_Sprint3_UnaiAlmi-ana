@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ public class SkinButton : MonoBehaviour
     public Character SelectedCharacter { get; set; }
     public string SkinPrefabName { get; set; }
     public Sprite ButtonImage { get; set; }
+    public TextMeshProUGUI SkinNameText { get; set; }
     private Button button;
     private Animator animator;
 
@@ -40,8 +42,8 @@ public class SkinButton : MonoBehaviour
 
     private void OnButtonClick()
     {
-        print(SkinPrefabName);
         UIAudioPlayer.UIEvent("btn_enter");
         SelectedCharacter.SelectSkin(SkinPrefabName);
+        SkinNameText.text = SelectedCharacter.CurrentSkinData.skinName ?? "Part 4";
     }
 }

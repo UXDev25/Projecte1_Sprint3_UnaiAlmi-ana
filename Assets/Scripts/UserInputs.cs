@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class UserInputs : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class UserInputs : MonoBehaviour
     private InputAction ConfirmAction;
     private InputAction RotateAction;
     private InputAction HoldRotateAction;
+    private InputAction ExitAction;
+    private bool isConfirmed;
 
     public static event Action PerformingRotation;
 
@@ -19,6 +22,7 @@ public class UserInputs : MonoBehaviour
         ConfirmAction = InputSystem.actions.FindAction("Confirm");
         RotateAction = InputSystem.actions.FindAction("Rotate");
         HoldRotateAction = InputSystem.actions.FindAction("HoldRotate");
+        ExitAction = InputSystem.actions.FindAction("Exit");
 
         if (Instance != null && Instance != this)
         {
@@ -26,7 +30,9 @@ public class UserInputs : MonoBehaviour
             return;
         }
         Instance = this;
+        isConfirmed = false;
     }
+
 
     private void OnEnable()
     {
@@ -35,6 +41,7 @@ public class UserInputs : MonoBehaviour
         RotateAction.canceled += OnRotate;
         HoldRotateAction.performed += OnHoldRotate;
         HoldRotateAction.canceled += OnHoldRotate;
+        ExitAction.performed += OnExit;
     }
 
     private void OnDisable()
@@ -44,10 +51,13 @@ public class UserInputs : MonoBehaviour
         RotateAction.canceled -= OnRotate;
         HoldRotateAction.performed -= OnHoldRotate;
         HoldRotateAction.canceled -= OnHoldRotate;
+        ExitAction.performed -= OnExit;
     }
 
     private void OnConfirmActionPerformed(InputAction.CallbackContext context)
     {
+        if (isConfirmed || SceneManager.GetActiveScene().name != "SelectScreen") return;
+        isConfirmed = true;
         GameEvents.AllThingsSelected(); 
         UIAudioPlayer.UIEvent("btn_press");
     }
@@ -63,4 +73,9 @@ public class UserInputs : MonoBehaviour
         RotateInput = context.ReadValue<Vector2>();
     }
 
+    private void OnExit(InputAction.CallbackContext context)
+    {
+        print("Exit");
+        Application.Quit();
+    }
 }
